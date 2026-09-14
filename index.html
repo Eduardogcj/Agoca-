@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AGOCA | Audio, Video y Eventos</title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- CSS propio -->
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="css/inicio.css">
+</head>
+
+<body>
+
+    <!-- ==========================================
+         NAVBAR
+    =========================================== -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-agoca fixed-top">
+            <div class="container">
+
+                <!-- LOGO -->
+                <a class="navbar-brand logo-agoca" href="index.html">
+                    AGOCA
+                </a>
+
+                <!-- BOTÓN RESPONSIVE -->
+                <button
+                    class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#menuPrincipal"
+                    aria-controls="menuPrincipal"
+                    aria-expanded="false"
+                    aria-label="Mostrar navegación"
+                >
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- MENÚ -->
+                <div class="collapse navbar-collapse" id="menuPrincipal">
+
+                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+
+                        <li class="nav-item">
+                            <a class="nav-link active" href="index.html">
+                                Inicio
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="paginas/cuadros.html">
+                                Cuadros
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="paginas/servicios.html">
+                                Servicios
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="paginas/eventos.html">
+                                Eventos
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="paginas/galeria.html">
+                                Galería
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="paginas/contacto.html">
+                                Contacto
+                            </a>
+                        </li>
+
+                    </ul>
+
+                    <a href="paginas/login.html" class="btn btn-outline-light">
+                        <i class="fa-solid fa-user"></i>
+                        Iniciar sesión
+                    </a>
+
+                </div>
+            </div>
+        </nav>
+    </header>
+
+
+    <!-- ==========================================
+         HERO
+    =========================================== -->
+    <main>
+
+        <section class="hero">
+
+            <div class="hero-overlay"></div>
+
+            <div class="container hero-contenido">
+                <div class="row align-items-center">
+
+                    <div class="col-lg-7">
+
+                        <span class="hero-etiqueta">
+                            AUDIO · VIDEO · EVENTOS
+                        </span>
+
+                        <h1>
+                            Capturamos tus
+                            <span>mejores momentos</span>
+                        </h1>
+
+                        <p>
+                            Fotografía, video, cuadros personalizados y
+                            entretenimiento para convertir tus eventos en
+                            recuerdos inolvidables.
+                        </p>
+
+                        <div class="hero-botones">
+
+                            <a
+                                href="paginas/cuadros.html"
+                                class="btn btn-agoca"
+                            >
+                                Ver cuadros
+                            </a>
+
+                            <a
+                                href="paginas/servicios.html"
+                                class="btn btn-outline-light"
+                            >
+                                Conocer servicios
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- ==========================================
+             SERVICIOS
+        =========================================== -->
+        <section class="seccion servicios">
+
+            <div class="container">
+
+                <div class="titulo-seccion">
+
+                    <span>NUESTROS SERVICIOS</span>
+
+                    <h2>
+                        Todo para tus momentos especiales
+                    </h2>
+
+                    <p>
+                        Descubre las soluciones audiovisuales que AGOCA
+                        tiene para ti.
+                    </p>
+
+                </div>
+
+
+                <div class="row g-4">
+
+                    <!-- FOTOGRAFÍA -->
+                    <div class="col-md-6 col-lg-3">
+
+                        <div class="tarjeta-servicio">
+
+                            <div class="icono-servicio">
+                                <i class="fa-solid fa-camera"></i>
+                            </div>
+
+                            <h3>Fotografía</h3>
+
+                            <p>
+                                Sesiones fotográficas y cobertura profesional
+                                para tus eventos especiales.
+                            </p>
+
+                            <a href="paginas/servicios.html">
+                                Ver servicio
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CAMARÓGRAFO -->
+                    <div class="col-md-6 col-lg-3">
+
+                        <div class="tarjeta-servicio">
+
+                            <div class="icono-servicio">
+                                <i class="fa-solid fa-video"></i>
+                            </div>
+
+                            <h3>Camarógrafo</h3>
+
+                            <p>
+                                Cobertura de bodas, XV años, cumpleaños,
+                                graduaciones y otros eventos.
+                            </p>
+
+                            <a href="paginas/servicios.html">
+                                Ver servicio
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- DJ -->
+                    <div class="col-md-6 col-lg-3">
+
+                        <div class="tarjeta-servicio">
+
+                            <div class="icono-servicio">
+                                <i class="fa-solid fa-music"></i>
+                            </div>
+
+                            <h3>Servicio de DJ</h3>
+
+                            <p>
+                                Música, iluminación y ambiente para hacer
+                                de tu evento una experiencia especial.
+                            </p>
+
+                            <a href="paginas/servicios.html">
+                                Ver servicio
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CUADROS -->
+                    <div class="col-md-6 col-lg-3">
+
+                        <div class="tarjeta-servicio">
+
+                            <div class="icono-servicio">
+                                <i class="fa-solid fa-image"></i>
+                            </div>
+
+                            <h3>Cuadros personalizados</h3>
+
+                            <p>
+                                Elige un cuadro y descubre cómo se vería
+                                tu fotografía en él.
+                            </p>
+
+                            <a href="paginas/cuadros.html">
+                                Ver cuadros
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==========================================
+             CUADROS DESTACADOS
+        =========================================== -->
+        <section class="seccion cuadros-destacados">
+
+            <div class="container">
+
+                <div class="titulo-seccion">
+
+                    <span>CUADROS</span>
+
+                    <h2>
+                        Cuadros destacados
+                    </h2>
+
+                    <p>
+                        Conserva tus mejores fotografías con nuestros
+                        diferentes diseños.
+                    </p>
+
+                </div>
+
+
+                <div class="row g-4">
+
+                    <!-- CUADRO 1 -->
+                    <div class="col-md-6 col-lg-3">
+
+                        <div class="tarjeta-cuadro">
+
+                            <div class="imagen-cuadro">
+                                <img
+                                    src="img/cuadros/cuadro1.jpg"
+                                    alt="Cuadro Clásico"
+                                >
+                            </div>
+
+                            <div class="contenido-cuadro">
+
+                                <h3>Cuadro Clásico</h3>
+
+                                <p>
+                                    Diseño elegante para fotografías
+                                    familiares y eventos.
+                                </p>
+
+                                <div class="precio">
+                                    $850
+                                </div>
+
+                                <a
+                                    href="paginas/probador.html"
+                                    class="btn btn-agoca w-100"
+                                >
+                                    Probar mi foto
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CUADRO 2 -->
+                    <div class="col-md-6 col-lg-3">
+
+                        <div class="tarjeta-cuadro">
+
+                            <div class="imagen-cuadro">
+                                <img
+                                    src="img/cuadros/cuadro2.jpg"
+                                    alt="Cuadro Moderno"
+                                >
+                            </div>
+
+                            <div class="contenido-cuadro">
+
+                                <h3>Cuadro Moderno</h3>
+
+                                <p>
+                                    Diseño contemporáneo para fotografías
+                                    especiales.
+                                </p>
+
+                                <div class="precio">
+                                    $1,050
+                                </div>
+
+                                <a
+                                    href="paginas/probador.html"
+                                    class="btn btn-agoca w-100"
+                                >
+                                    Probar mi foto
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CUADRO 3 -->
+                    <div class="col-md-6 col-lg-3">
+
+                        <div class="tarjeta-cuadro">
+
+                            <div class="imagen-cuadro">
+                                <img
+                                    src="img/cuadros/cuadro3.jpg"
+                                    alt="Cuadro Elegante"
+                                >
+                            </div>
+
+                            <div class="contenido-cuadro">
+
+                                <h3>Cuadro Elegante</h3>
+
+                                <p>
+                                    Acabado sofisticado para momentos
+                                    inolvidables.
+                                </p>
+
+                                <div class="precio">
+                                    $1,350
+                                </div>
+
+                                <a
+                                    href="paginas/probador.html"
+                                    class="btn btn-agoca w-100"
+                                >
+                                    Probar mi foto
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CUADRO 4 -->
+                    <div class="col-md-6 col-lg-3">
+
+                        <div class="tarjeta-cuadro">
+
+                            <div class="imagen-cuadro">
+                                <img
+                                    src="img/cuadros/cuadro4.jpg"
+                                    alt="Cuadro Personalizado"
+                                >
+                            </div>
+
+                            <div class="contenido-cuadro">
+
+                                <h3>Cuadro Personalizado</h3>
+
+                                <p>
+                                    Personaliza el diseño de tu cuadro
+                                    según tu estilo.
+                                </p>
+
+                                <div class="precio">
+                                    Desde $900
+                                </div>
+
+                                <a
+                                    href="paginas/probador.html"
+                                    class="btn btn-agoca w-100"
+                                >
+                                    Probar mi foto
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="text-center mt-5">
+
+                    <a
+                        href="paginas/cuadros.html"
+                        class="btn btn-dark"
+                    >
+                        Ver todos los cuadros
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==========================================
+             PROBADOR VIRTUAL
+        =========================================== -->
+        <section class="seccion probador-promocion">
+
+            <div class="container">
+
+                <div class="row align-items-center g-5">
+
+                    <div class="col-lg-6">
+
+                        <div class="marco-demo">
+
+                            <div class="marco-imagen">
+                                <div class="foto-placeholder">
+                                    Tu fotografía
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-lg-6">
+
+                        <span class="subtitulo">
+                            PROBADOR VIRTUAL
+                        </span>
+
+                        <h2>
+                            ¿Quieres saber cómo se verá tu foto?
+                        </h2>
+
+                        <p>
+                            Sube una fotografía y pruébala en nuestros
+                            cuadros antes de realizar tu pedido.
+                        </p>
+
+                        <a
+                            href="paginas/probador.html"
+                            class="btn btn-agoca"
+                        >
+                            Probar mi fotografía
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==========================================
+             EVENTOS
+        =========================================== -->
+        <section class="seccion eventos">
+
+            <div class="container">
+
+                <div class="titulo-seccion">
+
+                    <span>EXPERIENCIAS AGOCA</span>
+
+                    <h2>
+                        Eventos anteriores
+                    </h2>
+
+                    <p>
+                        Conoce algunos de los eventos que hemos
+                        acompañado.
+                    </p>
+
+                </div>
+
+
+                <div class="row g-4">
+
+                    <div class="col-md-4">
+
+                        <div class="tarjeta-evento">
+
+                            <div class="evento-imagen">
+                                <img
+                                    src="img/eventos/boda.jpg"
+                                    alt="Boda"
+                                >
+                            </div>
+
+                            <div class="evento-contenido">
+
+                                <span>BODA</span>
+
+                                <h3>
+                                    Recuerdos para toda la vida
+                                </h3>
+
+                                <a
+                                    href="paginas/eventos.html"
+                                    class="btn btn-outline-dark"
+                                >
+                                    Ver evento
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-4">
+
+                        <div class="tarjeta-evento">
+
+                            <div class="evento-imagen">
+                                <img
+                                    src="img/eventos/xv.jpg"
+                                    alt="XV Años"
+                                >
+                            </div>
+
+                            <div class="evento-contenido">
+
+                                <span>XV AÑOS</span>
+
+                                <h3>
+                                    Una noche para recordar
+                                </h3>
+
+                                <a
+                                    href="paginas/eventos.html"
+                                    class="btn btn-outline-dark"
+                                >
+                                    Ver evento
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-4">
+
+                        <div class="tarjeta-evento">
+
+                            <div class="evento-imagen">
+                                <img
+                                    src="img/eventos/cumpleanos.jpg"
+                                    alt="Cumpleaños"
+                                >
+                            </div>
+
+                            <div class="evento-contenido">
+
+                                <span>CUMPLEAÑOS</span>
+
+                                <h3>
+                                    Momentos que vale la pena guardar
+                                </h3>
+
+                                <a
+                                    href="paginas/eventos.html"
+                                    class="btn btn-outline-dark"
+                                >
+                                    Ver evento
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==========================================
+             CTA
+        =========================================== -->
+        <section class="cta">
+
+            <div class="container text-center">
+
+                <h2>
+                    Haz de tu evento un recuerdo inolvidable
+                </h2>
+
+                <p>
+                    Conoce nuestros servicios y encuentra la opción ideal
+                    para tu evento.
+                </p>
+
+                <a
+                    href="paginas/contacto.html"
+                    class="btn btn-light"
+                >
+                    Solicitar información
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
+    <footer class="footer-agoca">
+
+        <div class="container">
+
+            <div class="row g-4">
+
+                <div class="col-lg-4">
+
+                    <h3>AGOCA</h3>
+
+                    <p>
+                        Audio, Video y Eventos.
+                    </p>
+
+                </div>
+
+
+                <div class="col-md-4 col-lg-2">
+
+                    <h4>Enlaces</h4>
+
+                    <a href="index.html">Inicio</a>
+                    <a href="paginas/cuadros.html">Cuadros</a>
+                    <a href="paginas/servicios.html">Servicios</a>
+                    <a href="paginas/eventos.html">Eventos</a>
+
+                </div>
+
+
+                <div class="col-md-4 col-lg-3">
+
+                    <h4>Servicios</h4>
+
+                    <a href="paginas/servicios.html">Fotografía</a>
+                    <a href="paginas/servicios.html">Camarógrafo</a>
+                    <a href="paginas/servicios.html">DJ</a>
+                    <a href="paginas/cuadros.html">
+                        Cuadros personalizados
+                    </a>
+
+                </div>
+
+
+                <div class="col-md-4 col-lg-3">
+
+                    <h4>Contacto</h4>
+
+                    <p>
+                        <i class="fa-solid fa-phone"></i>
+                        Teléfono
+                    </p>
+
+                    <p>
+                        <i class="fa-solid fa-envelope"></i>
+                        Correo electrónico
+                    </p>
+
+                    <p>
+                        <i class="fa-solid fa-location-dot"></i>
+                        Ubicación
+                    </p>
+
+                    <div class="redes-sociales">
+
+                        <a href="#">
+                            <i class="fa-brands fa-facebook"></i>
+                        </a>
+
+                        <a href="#">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+
+                        <a href="#">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <hr>
+
+            <div class="footer-bottom">
+
+                <p>
+                    © 2026 AGOCA. Todos los derechos reservados.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Bootstrap JS -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    ></script>
+
+    <!-- JS propio -->
+    <script src="js/main.js"></script>
+
+</body>
+</html>
