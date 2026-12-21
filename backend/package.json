@@ -1,0 +1,16 @@
+{
+  "name": "agoca-backend",
+  "version": "1.0.0",
+  "description": "Servidor de AGOCA: sirve el sitio y la API conectada a MySQL",
+  "main": "src/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "mysql2": "^3.11.5"
+  }
+}

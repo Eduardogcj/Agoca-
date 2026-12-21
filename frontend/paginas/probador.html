@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Probador Virtual | AGOCA</title>
+    
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <!-- CSS propio general -->
+    <link rel="stylesheet" href="../css/estilos.css">
+    
+    <style>
+        /* Estilos específicos para el probador */
+        body { background-color: #f8f9fa; }
+        
+        .espacio-superior { padding-top: 100px; }
+        
+        /* Área de vista previa */
+        .workspace {
+            background-color: #e9ecef;
+            border-radius: 10px;
+            height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid #dee2e6;
+        }
+
+        /* El marco (Por ahora es un recuadro oscuro simulando el cuadro) */
+        .marco-simulado {
+            width: 350px;
+            height: 450px;
+            background-color: #222; /* Simulando el marco de madera oscura */
+            padding: 20px; /* El grosor del marco */
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* El interior donde va la foto del cliente */
+        .foto-cliente-contenedor {
+            width: 100%;
+            height: 100%;
+            background-color: #fff;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* La imagen del cliente */
+        #imagen-preview {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: cover;
+            display: none; /* Se oculta hasta que suban una foto */
+            transition: transform 0.2s ease-out; /* Transición suave para los ajustes */
+        }
+
+        .texto-placeholder {
+            color: #adb5bd;
+            text-align: center;
+        }
+
+        /* Panel de herramientas */
+        .panel-herramientas {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid #dee2e6;
+            height: 100%;
+        }
+
+        .miniatura-cuadro {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 5px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: 0.2s;
+        }
+        
+        .miniatura-cuadro:hover, .miniatura-cuadro.activo {
+            border-color: #111;
+        }
+
+        .btn-icono {
+            width: 45px;
+            height: 45px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background: #fff;
+            color: #333;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-icono:hover {
+            background: #f1f1f1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-agoca fixed-top">
+            <div class="container">
+                <a class="navbar-brand logo-agoca" href="../index.html">AGOCA</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menuPrincipal">
+                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="cuadros.html">Cuadros</a></li>
+                        <li class="nav-item"><a class="nav-link" href="servicios.html">Servicios</a></li>
+                        <li class="nav-item"><a class="nav-link" href="eventos.html">Eventos</a></li>
+                        <li class="nav-item"><a class="nav-link" href="galeria.html">Galería</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ÁREA PRINCIPAL DEL PROBADOR -->
+    <main class="espacio-superior mb-5">
+        <div class="container">
+            <div class="row g-4">
+                
+                <!-- IZQUIERDA: VISTA PREVIA -->
+                <div class="col-lg-7">
+                    <div class="workspace">
+                        
+                        <!-- Representación del Cuadro -->
+                        <div class="marco-simulado" id="marco-activo">
+                            <div class="foto-cliente-contenedor">
+                                <span class="texto-placeholder" id="texto-placeholder">
+                                    <i class="fa-solid fa-image fs-1 mb-2"></i><br>
+                                    Tu foto aparecerá aquí
+                                </span>
+                                <!-- Imagen cargada -->
+                                <img src="" alt="Vista previa" id="imagen-preview">
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- DERECHA: CONTROLES -->
+                <div class="col-lg-5">
+                    <div class="panel-herramientas">
+                        <h1 class="h3 fw-bold mb-4">Probador Virtual</h1>
+                        
+                        <!-- Paso 1: Subir Foto -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">1. Sube tu fotografía</label>
+                            <input class="form-control" type="file" id="input-foto" accept="image/*">
+                        </div>
+
+                        <!-- Paso 2: Elegir Cuadro (Simulado por ahora) -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">2. Elige un modelo</label>
+                            <div class="d-flex gap-2">
+                                <img src="../img/cuadros/cuadro1.jpg" class="miniatura-cuadro activo" alt="Clásico">
+                                <img src="../img/cuadros/cuadro2.jpg" class="miniatura-cuadro" alt="Moderno">
+                                <img src="../img/cuadros/cuadro3.jpg" class="miniatura-cuadro" alt="Elegante">
+                            </div>
+                        </div>
+
+                        <!-- Paso 3: Ajustes -->
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">3. Ajusta tu foto</label>
+                            <div class="d-flex gap-2">
+                                <button class="btn-icono" id="btn-acercar" title="Acercar">
+                                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                                </button>
+                                <button class="btn-icono" id="btn-alejar" title="Alejar">
+                                    <i class="fa-solid fa-magnifying-glass-minus"></i>
+                                </button>
+                                <button class="btn-icono" id="btn-rotar" title="Rotar">
+                                    <i class="fa-solid fa-rotate-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <!-- Resumen y Botón de compra -->
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="fs-5">Total estimado:</span>
+                            <span class="fs-4 fw-bold">$850.00</span>
+                        </div>
+
+                        <button class="btn btn-dark w-100 py-3 fs-5 fw-bold">
+                            Solicitar este diseño
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER MINIFICADO -->
+    <footer class="footer-agoca text-center pb-4 pt-5 mt-auto">
+        <div class="container">
+            <h3 class="h5 mb-3">AGOCA</h3>
+            <p class="text-muted small">© 2026 AGOCA. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Script Funcionalidad Básica del Probador -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const inputFoto = document.getElementById('input-foto');
+            const imagenPreview = document.getElementById('imagen-preview');
+            const textoPlaceholder = document.getElementById('texto-placeholder');
+            
+            // Botones de ajuste
+            const btnAcercar = document.getElementById('btn-acercar');
+            const btnAlejar = document.getElementById('btn-alejar');
+            const btnRotar = document.getElementById('btn-rotar');
+
+            // Variables iniciales de la foto
+            let escala = 1;
+            let rotacion = 0;
+
+            // 1. Cargar la imagen
+            inputFoto.addEventListener('change', function(evento) {
+                const archivo = evento.target.files[0];
+                
+                if (archivo) {
+                    const lector = new FileReader();
+                    lector.onload = function(e) {
+                        imagenPreview.src = e.target.result;
+                        imagenPreview.style.display = 'block';
+                        textoPlaceholder.style.display = 'none';
+                        
+                        // Reiniciar valores al subir nueva foto
+                        escala = 1;
+                        rotacion = 0;
+                        aplicarTransformacion();
+                    }
+                    lector.readAsDataURL(archivo);
+                }
+            });
+
+            // 2. Funciones de ajuste
+            btnAcercar.addEventListener('click', () => {
+                escala += 0.1; // Aumenta 10%
+                aplicarTransformacion();
+            });
+
+            btnAlejar.addEventListener('click', () => {
+                if (escala > 0.2) { // Evita que desaparezca
+                    escala -= 0.1; // Disminuye 10%
+                    aplicarTransformacion();
+                }
+            });
+
+            btnRotar.addEventListener('click', () => {
+                rotacion += 90; // Gira 90 grados
+                aplicarTransformacion();
+            });
+
+            // 3. Aplicar los cambios visuales a la foto
+            function aplicarTransformacion() {
+                imagenPreview.style.transform = `scale(${escala}) rotate(${rotacion}deg)`;
+            }
+        });
+    </script>
+</body>
+</html>
