@@ -11,3 +11,6 @@ Thumbs.db
 
 # Llaves de AWS
 *.pem
+
+# Hoja de actividades personal (solo en esta computadora)
+ACTIVIDADES.md
