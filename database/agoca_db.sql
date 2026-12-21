@@ -56,13 +56,3 @@ CREATE TABLE IF NOT EXISTS pedidos (
     fecha_pedido TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (id_usuario) REFERENCES usuarios(id_usuario) ON DELETE CASCADE
 );
-
--- Cuadros de ejemplo del prototipo (precios por confirmar con el negocio)
-INSERT INTO cuadros (nombre, medidas, descripcion, precio, imagen_url)
-SELECT * FROM (
-  SELECT 'Cuadro Clásico' AS nombre, '30x40 cm' AS medidas, 'Diseño elegante para fotografías familiares y eventos.' AS descripcion, 850.00 AS precio, 'img/cuadros/cuadro1.jpg' AS imagen_url UNION ALL
-  SELECT 'Cuadro Moderno', '40x50 cm', 'Diseño contemporáneo para fotografías especiales.', 1050.00, 'img/cuadros/cuadro2.jpg' UNION ALL
-  SELECT 'Cuadro Elegante', '50x60 cm', 'Acabado sofisticado para momentos inolvidables.', 1350.00, 'img/cuadros/cuadro3.jpg' UNION ALL
-  SELECT 'Cuadro Personalizado', 'A medida', 'Personaliza el diseño de tu cuadro según tu estilo.', 900.00, 'img/cuadros/cuadro4.jpg'
-) AS ejemplos
-WHERE NOT EXISTS (SELECT 1 FROM cuadros);
